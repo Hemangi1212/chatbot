@@ -1,0 +1,302 @@
+{
+  "_note": "SAMPLE DATA for demonstration. Organisations and reference numbers are fictional. Dates are stored as day offsets from the server start date (negative = past).",
+  "tenders": [
+    {
+      "id": "GEM-24871",
+      "portal": "GeM",
+      "refNo": "GEM/2026/B/5524871",
+      "title": "Supply of 250 Desktop Computers with 3-Year Onsite Warranty",
+      "organisation": "Directorate of Technical Education (Sample State)",
+      "category": "IT Hardware",
+      "location": "Pune, Maharashtra",
+      "estimatedValue": 13750000,
+      "emd": 275000,
+      "emdExemption": "MSE and Startups registered with DPIIT are exempt from EMD.",
+      "publishedDay": -12,
+      "preBidDay": -4,
+      "closingDay": 6,
+      "openingDay": 7,
+      "eligibility": {
+        "minAvgTurnover": 20000000,
+        "turnoverYears": 3,
+        "minExperienceYears": 3,
+        "similarWork": "At least one order of 125 desktops (50% of quantity) to a Government/PSU buyer in the last 3 years",
+        "certifications": ["ISO 9001:2015", "BIS registration for desktops"],
+        "oemAuthorization": true,
+        "mseReservation": "Purchase preference for MSE bidders within L1+15%"
+      },
+      "scope": "Supply, installation and commissioning of 250 desktop computers at 12 government polytechnic colleges, with 3-year comprehensive onsite warranty.",
+      "specs": [
+        "Intel Core i5 (13th gen or later) / AMD Ryzen 5 equivalent",
+        "16 GB DDR4 RAM, 512 GB NVMe SSD",
+        "21.5-inch Full HD monitor, BEE 3-star or better",
+        "Windows 11 Pro pre-installed, licensed",
+        "USB keyboard and optical mouse"
+      ],
+      "boq": [
+        { "item": "Desktop computer as per specification", "qty": 250, "unit": "Nos" },
+        { "item": "Installation and commissioning", "qty": 12, "unit": "Sites" }
+      ],
+      "paymentTerms": "90% on delivery and installation, 10% after 30 days of satisfactory performance.",
+      "penalty": "Liquidated damages at 0.5% of order value per week of delay, max 10%.",
+      "deliveryDays": 45,
+      "documents": ["Turnover certificate from CA (3 years)", "Purchase orders for similar supply", "OEM authorization (MAF)", "ISO 9001 certificate", "BIS certificate", "MSE/Udyam certificate (if claiming exemption)"],
+      "corrigenda": [
+        { "no": 1, "day": -8, "title": "Pre-bid clarifications and specification change",
+          "changes": [
+            { "field": "RAM", "old": "8 GB DDR4", "new": "16 GB DDR4" },
+            { "field": "Similar work", "old": "One order of 150 desktops", "new": "One order of 125 desktops (50% of quantity)" }
+          ] },
+        { "no": 2, "day": -2, "title": "Bid closing date extended",
+          "changes": [
+            { "field": "Bid closing date", "oldDay": -1, "newDay": 6 }
+          ] }
+      ],
+      "priceBenchmarks": [
+        { "source": "Similar GeM order, Sample Univ. (2026)", "unitPrice": 52400, "qty": 180 },
+        { "source": "Similar GeM order, Sample Dept. of Health (2025)", "unitPrice": 54900, "qty": 300 },
+        { "source": "GeM catalogue median (i5/16GB/512GB)", "unitPrice": 51800, "qty": null }
+      ]
+    },
+    {
+      "id": "CPPP-77310",
+      "portal": "CPPP",
+      "refNo": "SMC/PWD/2026-27/EW-114",
+      "title": "Construction of Storm Water Drain, Ward 14 (2.4 km)",
+      "organisation": "Sample Municipal Corporation, Public Works Department",
+      "category": "Civil Works",
+      "location": "Nashik, Maharashtra",
+      "estimatedValue": 42600000,
+      "emd": 426000,
+      "emdExemption": "No exemption. EMD by online payment or bank guarantee only.",
+      "publishedDay": -20,
+      "preBidDay": -10,
+      "closingDay": 2,
+      "openingDay": 4,
+      "eligibility": {
+        "minAvgTurnover": 25000000,
+        "turnoverYears": 3,
+        "minExperienceYears": 5,
+        "similarWork": "Completed one similar work of 80% of estimated cost, or two of 50%, or three of 40%, in the last 7 years",
+        "certifications": ["Class A registration with State PWD", "Valid GST and PAN"],
+        "oemAuthorization": false,
+        "mseReservation": "Not applicable for works contracts"
+      },
+      "scope": "Excavation, RCC box drain construction, cover slabs and road restoration along 2.4 km in Ward 14, to be completed within 9 months including monsoon.",
+      "specs": [
+        "RCC M25 grade concrete for drain walls and base",
+        "Precast M30 cover slabs, 150 mm thick",
+        "Road restoration with 50 mm bituminous concrete",
+        "Traffic management and barricading as per IRC SP-55"
+      ],
+      "boq": [
+        { "item": "Earthwork in excavation", "qty": 14200, "unit": "cum" },
+        { "item": "RCC M25 in drain walls and base", "qty": 3850, "unit": "cum" },
+        { "item": "Precast cover slabs", "qty": 2400, "unit": "rmt" },
+        { "item": "Road restoration (BC 50 mm)", "qty": 7200, "unit": "sqm" }
+      ],
+      "paymentTerms": "Monthly running bills; 5% retention released after defect liability period of 12 months.",
+      "penalty": "Liquidated damages at 0.05% of contract value per day, max 10%.",
+      "deliveryDays": 270,
+      "documents": ["PWD Class A registration", "Completion certificates of similar works", "CA-certified turnover (3 years)", "Bid capacity calculation", "Solvency certificate (Rs 85 lakh)", "List of plant and machinery"],
+      "corrigenda": [
+        { "no": 1, "day": -6, "title": "Revised BOQ quantities",
+          "changes": [
+            { "field": "Earthwork in excavation", "old": "12,800 cum", "new": "14,200 cum" },
+            { "field": "Estimated value", "old": "Rs 3.98 crore", "new": "Rs 4.26 crore" }
+          ] }
+      ],
+      "priceBenchmarks": [
+        { "source": "SoR 2026-27 rate, RCC M25", "unitPrice": 8650, "qty": null },
+        { "source": "Last awarded similar drain work (2025), RCC M25", "unitPrice": 8320, "qty": 2900 }
+      ]
+    },
+    {
+      "id": "IREPS-40552",
+      "portal": "IREPS",
+      "refNo": "SR-DIV/ENGG/26/0552",
+      "title": "Annual Maintenance of LED Lighting at 18 Railway Stations",
+      "organisation": "Sample Railway Division, Electrical Branch",
+      "category": "Electrical O&M",
+      "location": "Hubballi, Karnataka",
+      "estimatedValue": 8900000,
+      "emd": 178000,
+      "emdExemption": "MSE vendors registered for this item category are exempt.",
+      "publishedDay": -5,
+      "preBidDay": 3,
+      "closingDay": 16,
+      "openingDay": 17,
+      "eligibility": {
+        "minAvgTurnover": 6000000,
+        "turnoverYears": 3,
+        "minExperienceYears": 2,
+        "similarWork": "One similar maintenance contract of at least 35% of the advertised value completed in the last 3 years",
+        "certifications": ["Electrical contractor licence (State)", "ISO 9001:2015"],
+        "oemAuthorization": false,
+        "mseReservation": "Purchase preference as per Public Procurement (MSE) Order"
+      },
+      "scope": "Comprehensive annual maintenance of approx. 6,400 LED fittings, 140 high-mast towers and associated cabling at 18 stations for 24 months, with 4-hour fault response.",
+      "specs": [
+        "Response time: 4 hours for platform lighting faults",
+        "Minimum 98% of fittings working at monthly inspection",
+        "Spares stock of 3% of fittings to be held by contractor",
+        "Manpower: 1 supervisor + 6 technicians (licensed)"
+      ],
+      "boq": [
+        { "item": "Comprehensive AMC of LED fittings", "qty": 24, "unit": "Months" },
+        { "item": "High-mast maintenance", "qty": 140, "unit": "Towers" }
+      ],
+      "paymentTerms": "Quarterly payment after deducting performance penalties.",
+      "penalty": "Rs 500 per fitting per day beyond response time; 2% of quarterly bill if availability below 98%.",
+      "deliveryDays": 730,
+      "documents": ["Electrical contractor licence", "Completion certificate of similar AMC", "CA-certified turnover", "ISO 9001 certificate", "Udyam certificate (if MSE)"],
+      "corrigenda": [],
+      "priceBenchmarks": [
+        { "source": "Previous AMC at same division (2024-26)", "unitPrice": 335000, "qty": 24 },
+        { "source": "Similar AMC, neighbouring division (2025)", "unitPrice": 362000, "qty": 24 }
+      ]
+    },
+    {
+      "id": "GEM-25102",
+      "portal": "GeM",
+      "refNo": "GEM/2026/B/5525102",
+      "title": "Hiring of Housekeeping Services for Hospital Campus (36 Manpower)",
+      "organisation": "Sample District General Hospital",
+      "category": "Manpower Services",
+      "location": "Indore, Madhya Pradesh",
+      "estimatedValue": 9800000,
+      "emd": 0,
+      "emdExemption": "EMD not required; bid security declaration accepted.",
+      "publishedDay": -3,
+      "preBidDay": 2,
+      "closingDay": 11,
+      "openingDay": 12,
+      "eligibility": {
+        "minAvgTurnover": 5000000,
+        "turnoverYears": 3,
+        "minExperienceYears": 3,
+        "similarWork": "Housekeeping services to a hospital or government campus with at least 20 manpower for 1 year",
+        "certifications": ["EPF and ESIC registration", "Labour licence", "ISO 9001:2015"],
+        "oemAuthorization": false,
+        "mseReservation": "Purchase preference for MSE bidders"
+      },
+      "scope": "Round-the-clock housekeeping of a 300-bed hospital campus with 36 workers in three shifts for 12 months, including consumables.",
+      "specs": [
+        "36 workers: 30 cleaners, 4 supervisors, 2 waste-handling staff",
+        "Minimum wages as per state notification plus EPF and ESIC",
+        "Biomedical waste handling as per BMW Rules, 2016",
+        "Hospital-grade disinfectants from approved list"
+      ],
+      "boq": [
+        { "item": "Housekeeping manpower (36 x 12 months)", "qty": 432, "unit": "Man-months" },
+        { "item": "Consumables", "qty": 12, "unit": "Months" }
+      ],
+      "paymentTerms": "Monthly, on proof of wage payment, EPF and ESIC deposit.",
+      "penalty": "Rs 1,000 per absent worker per day; deductions for hygiene audit failures.",
+      "deliveryDays": 365,
+      "documents": ["EPF and ESIC registration", "Labour licence", "Work orders and completion certificates", "CA-certified turnover", "ISO certificate"],
+      "corrigenda": [
+        { "no": 1, "day": -1, "title": "Service charge floor clarified",
+          "changes": [
+            { "field": "Minimum service charge", "old": "Not specified", "new": "Bids quoting service charge below 3.85% will be treated as non-responsive" }
+          ] }
+      ],
+      "priceBenchmarks": [
+        { "source": "GeM average service charge, housekeeping (2026)", "unitPrice": 4.6, "qty": null, "unitLabel": "% service charge" },
+        { "source": "Previous contract at same hospital", "unitPrice": 5.2, "qty": null, "unitLabel": "% service charge" }
+      ]
+    },
+    {
+      "id": "CPPP-78044",
+      "portal": "CPPP",
+      "refNo": "SWB/ICT/2026/031",
+      "title": "Design, Development and Hosting of Water Billing Web Portal",
+      "organisation": "Sample Metro Water Supply Board",
+      "category": "IT Services",
+      "location": "Chennai, Tamil Nadu",
+      "estimatedValue": 18500000,
+      "emd": 370000,
+      "emdExemption": "MSE and DPIIT startups exempt.",
+      "publishedDay": -15,
+      "preBidDay": -7,
+      "closingDay": 9,
+      "openingDay": 10,
+      "eligibility": {
+        "minAvgTurnover": 15000000,
+        "turnoverYears": 3,
+        "minExperienceYears": 3,
+        "similarWork": "Two web portals with online payment integration for government or PSU clients in the last 5 years",
+        "certifications": ["CMMI Level 3 or ISO 27001", "CERT-In empanelled auditor report for one past project"],
+        "oemAuthorization": false,
+        "mseReservation": "Startups may get relaxation in prior experience and turnover"
+      },
+      "scope": "Design, develop, host (MeitY-empanelled cloud) and maintain a citizen water-billing portal with payment gateway, SMS alerts and a mobile-responsive UI, with 3 years of O&M.",
+      "specs": [
+        "Hosting on MeitY-empanelled cloud with 99.5% uptime SLA",
+        "Payment gateway integration (UPI, cards, net banking)",
+        "WCAG 2.1 AA accessibility and bilingual UI (English/Tamil)",
+        "Security audit by a CERT-In empanelled auditor before go-live"
+      ],
+      "boq": [
+        { "item": "Design and development", "qty": 1, "unit": "Lot" },
+        { "item": "Cloud hosting", "qty": 36, "unit": "Months" },
+        { "item": "Operations and maintenance", "qty": 36, "unit": "Months" }
+      ],
+      "paymentTerms": "40% on go-live, 20% after security audit, balance as quarterly O&M payments.",
+      "penalty": "1% of quarterly O&M fee per 0.5% uptime shortfall.",
+      "deliveryDays": 150,
+      "documents": ["CMMI/ISO 27001 certificate", "Work orders for two similar portals", "CA-certified turnover", "Startup/MSE certificate (if claiming relaxation)", "Technical proposal and solution architecture"],
+      "corrigenda": [
+        { "no": 1, "day": -9, "title": "QCBS weightage revised",
+          "changes": [
+            { "field": "Technical : Financial weightage", "old": "70 : 30", "new": "80 : 20" }
+          ] },
+        { "no": 2, "day": -4, "title": "Startup relaxation added",
+          "changes": [
+            { "field": "Turnover / experience", "old": "No relaxation", "new": "DPIIT startups exempt from prior turnover and experience criteria" }
+          ] }
+      ],
+      "priceBenchmarks": [
+        { "source": "Similar portal, Sample Electricity Board (2025)", "unitPrice": 16200000, "qty": 1 },
+        { "source": "Similar portal, Sample Gas Utility (2026)", "unitPrice": 19400000, "qty": 1 }
+      ]
+    },
+    {
+      "id": "IREPS-41190",
+      "portal": "IREPS",
+      "refNo": "SR-STORES/26/1190",
+      "title": "Supply of 1,200 Composite Brake Blocks (Type K)",
+      "organisation": "Sample Railway Workshop, Stores Department",
+      "category": "Rolling Stock Spares",
+      "location": "Mysuru, Karnataka",
+      "estimatedValue": 3240000,
+      "emd": 64800,
+      "emdExemption": "Vendors approved by the design authority are exempt.",
+      "publishedDay": -25,
+      "preBidDay": -18,
+      "closingDay": -1,
+      "openingDay": 0,
+      "eligibility": {
+        "minAvgTurnover": 3000000,
+        "turnoverYears": 3,
+        "minExperienceYears": 2,
+        "similarWork": "Must be an approved source for composite brake blocks",
+        "certifications": ["Design-authority vendor approval", "ISO 9001:2015"],
+        "oemAuthorization": false,
+        "mseReservation": "As per MSE order"
+      },
+      "scope": "Supply of 1,200 Type K composite brake blocks to the workshop stores within 60 days.",
+      "specs": ["As per the design authority's latest specification for composite brake blocks", "Inspection by nominated agency before dispatch"],
+      "boq": [ { "item": "Composite brake block Type K", "qty": 1200, "unit": "Nos" } ],
+      "paymentTerms": "100% after receipt and acceptance.",
+      "penalty": "LD at 0.5% per week, max 10%.",
+      "deliveryDays": 60,
+      "documents": ["Vendor approval letter", "ISO certificate", "Turnover certificate"],
+      "corrigenda": [],
+      "priceBenchmarks": [
+        { "source": "Last purchase rate (2026)", "unitPrice": 2610, "qty": 1500 },
+        { "source": "Last purchase rate (2025)", "unitPrice": 2540, "qty": 1000 }
+      ]
+    }
+  ]
+}

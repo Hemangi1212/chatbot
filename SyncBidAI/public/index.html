@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SyncBid AI · Conversational Bid Management</title>
+  <meta name="description" content="Chat with your tenders: check eligibility, track corrigendums, compare pricing and draft compliant bids.">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('sb-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+</defs></svg>
+
+<div class="app" id="app">
+  <!-- ============ Left: workspace ============ -->
+  <aside class="side" id="side" aria-label="Tender workspace">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 10h11a4 4 0 0 1 0 8h-8a4 4 0 0 0 0 8h11" /><circle cx="9" cy="10" r="2.6"/><circle cx="23" cy="26" r="2.6"/></svg></div>
+      <div><div class="brand-name">SyncBid <span>AI</span></div><div class="brand-sub">Conversational bid management</div></div>
+    </div>
+
+    <div class="sync-card">
+      <div class="sync-top">
+        <div>
+          <div class="sync-label">Portals synced</div>
+          <div class="sync-time" id="syncTime">—</div>
+        </div>
+        <button class="btn sm" id="syncBtn" title="Sync GeM, CPPP and IREPS"><svg class="i"><use href="#i-sync"/></svg><span>Sync</span></button>
+      </div>
+      <div class="portal-stats" id="portalStats"></div>
+    </div>
+
+    <div class="filters">
+      <label class="search"><svg class="i"><use href="#i-search"/></svg>
+        <input id="tenderSearch" type="search" placeholder="Search tenders" aria-label="Search tenders"></label>
+      <div class="chips" id="portalFilter" role="tablist" aria-label="Filter by portal">
+        <button class="chip on" data-portal="">All</button>
+        <button class="chip" data-portal="GeM">GeM</button>
+        <button class="chip" data-portal="CPPP">CPPP</button>
+        <button class="chip" data-portal="IREPS">IREPS</button>
+      </div>
+    </div>
+
+    <button class="general" id="generalBtn"><svg class="i"><use href="#i-chat"/></svg> All tenders (general chat)</button>
+    <div class="tender-list" id="tenderList" role="listbox" aria-label="Tenders"></div>
+    <div class="side-foot">Sample data for demonstration. Always verify on the official portal.</div>
+  </aside>
+
+  <!-- ============ Center: chat ============ -->
+  <main class="chat">
+    <header class="chat-head">
+      <button class="icon-btn only-mobile" id="sideBtn" aria-label="Open tender list"><svg class="i"><use href="#i-menu"/></svg></button>
+      <div class="ctx" id="ctx">
+        <div class="ctx-title" id="ctxTitle">All tenders</div>
+        <div class="ctx-sub" id="ctxSub">Ask about any synced tender, or pick one for a full analysis</div>
+      </div>
+      <span class="mode" id="modeBadge" title="AI engine">…</span>
+      <button class="icon-btn" id="clearBtn" title="New conversation" aria-label="New conversation"><svg class="i"><use href="#i-trash"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle dark mode"><svg class="i only-light"><use href="#i-moon"/></svg><svg class="i only-dark"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn" id="panelBtn" title="Details panel" aria-label="Toggle details panel"><svg class="i"><use href="#i-panel"/></svg></button>
+    </header>
+
+    <div class="messages" id="messages" aria-live="polite">
+      <section class="welcome" id="welcome">
+        <div class="welcome-icon"><svg class="i"><use href="#i-spark"/></svg></div>
+        <h1>Stop reading 100-page tenders.</h1>
+        <p>Ask questions instead. SyncBid AI reads the synced tenders from GeM, CPPP and IREPS and answers with the clause, the date and the number.</p>
+        <div class="suggest" id="suggest"></div>
+      </section>
+    </div>
+
+    <div class="composer-wrap">
+      <div class="quick" id="quick"></div>
+      <div class="attach" id="attach" hidden>
+        <svg class="i"><use href="#i-file"/></svg><span id="attachName"></span>
+        <button class="icon-btn xs" id="attachRemove" aria-label="Remove attachment"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <form class="composer" id="composer">
+        <input type="file" id="fileInput" accept="application/pdf,.pdf,.txt" hidden>
+        <button type="button" class="icon-btn" id="attachBtn" title="Attach a tender document (PDF)" aria-label="Attach tender PDF"><svg class="i"><use href="#i-clip"/></svg></button>
+        <textarea id="input" rows="1" placeholder="Ask about eligibility, corrigendums, pricing or a bid draft…" aria-label="Message"></textarea>
+        <button class="send" id="sendBtn" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button>
+      </form>
+      <div class="disclaimer">SyncBid AI can make mistakes. Check important details against the official tender document.</div>
+    </div>
+  </main>
+
+  <!-- ============ Right: details & profile ============ -->
+  <aside class="panel" id="panel" aria-label="Details">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="details" role="tab">Tender</button>
+      <button class="tab" data-tab="profile" role="tab">Company profile</button>
+    </div>
+    <section class="tab-body on" id="tab-details"></section>
+    <section class="tab-body" id="tab-profile">
+      <p class="muted small">Used for eligibility checks and bid drafts. Saved only in this browser.</p>
+      <form id="profileForm" class="profile">
+        <label>Company name<input name="companyName" placeholder="e.g. Sai Infotech Pvt Ltd"></label>
+        <div class="row2">
+          <label>Avg. annual turnover (Rs)<input name="avgTurnover" type="number" min="0" step="100000" placeholder="25000000"></label>
+          <label>Years in business<input name="experienceYears" type="number" min="0" placeholder="5"></label>
+        </div>
+        <label>Similar work done<textarea name="similarWork" rows="2" placeholder="e.g. Supplied 200 desktops to a state university in 2025"></textarea></label>
+        <label>Certifications <span class="muted">(comma separated)</span><input name="certifications" placeholder="ISO 9001:2015, BIS, EPF and ESIC"></label>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="isMSE"> MSE (Udyam) registered</label>
+          <label class="check"><input type="checkbox" name="isStartup"> DPIIT recognised startup</label>
+          <label class="check"><input type="checkbox" name="hasOEMAuth"> OEM authorisation available</label>
+        </div>
+        <div class="row-btns">
+          <button class="btn primary" type="submit"><svg class="i"><use href="#i-check"/></svg> Save profile</button>
+          <button class="btn" type="button" id="sampleProfile">Fill sample</button>
+        </div>
+      </form>
+    </section>
+  </aside>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/markdown.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: syncbid-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false          # Render asks for the value during setup; it is never stored in the repo
+      - key: GEMINI_MODEL
+        value: gemini-flash-latest
+      - key: NODE_VERSION
+        value: "20"
